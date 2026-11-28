@@ -916,36 +916,3 @@ body.wordSheetOpen #allKanjiScreen::after{ opacity:1; }
 .folderPickItem.active{ color:var(--seal); font-weight:700; }
 .folderPickItem.action{ color:var(--paper-dim); }
 .folderPickItem .pickCheck{ width:14px; height:14px; color:var(--seal); flex:0 0 auto; }
-
-#surume{
-  position:fixed;
-  top:32%;
-  right:0;
-  width:150px;
-  pointer-events:none;
-  z-index:-1;
-  opacity:0.15;
-  transform:translateY(-50%) translateX(100%);
-}
-#surume img{ width:100%; display:block; }
-#surume.visible{
-  transform:translateY(-50%) translateX(40%) scale(1);
-}
-#surume.enter{
-  animation:peekIn 0.85s cubic-bezier(.22,.85,.28,1.15) forwards;
-}
-#surume.leaving{
-  animation:peekOut 0.95s ease-in-out forwards;
-}
-@keyframes peekIn{
-  0%   { transform:translateY(-50%) translateX(100%) scale(0.85); }
-  55%  { transform:translateY(-50%) translateX(32%) scale(1.07); }
-  75%  { transform:translateY(-50%) translateX(46%) scale(0.97); }
-  100% { transform:translateY(-50%) translateX(40%) scale(1); }
-}
-@keyframes peekOut{
-  0%   { transform:translateY(-50%) translateX(40%) scale(1); }
-  14%  { transform:translateY(-50%) translateX(33%) scale(1.05); }
-  42%  { transform:translateY(-50%) translateX(36%) scale(1.02); }
-  100% { transform:translateY(-50%) translateX(100%) scale(0.85); }
-}

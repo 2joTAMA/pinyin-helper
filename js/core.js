@@ -5,7 +5,6 @@ const results = document.getElementById('results');
 const inputPageTop = document.querySelector('#inputScreen > .pageTop');
 const clearBtn = document.getElementById('clearBtn');
 const undoBtn = document.getElementById('undoBtn');
-const surume = document.getElementById('surume');
 
 const saveBtn = document.getElementById('saveBtn');
 const fileTitle = document.getElementById('fileTitle');

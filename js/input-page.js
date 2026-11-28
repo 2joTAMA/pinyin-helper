@@ -7,33 +7,6 @@ let lastCommittedValue = '';
 let typingTimer = null;
 let burstStartValue = '';
 
-// ================= surume（背景キャラ） =================
-let hasText = false;
-function updateSurume(nextHasText) {
-  if (nextHasText === hasText) return;
-  hasText = nextHasText;
-  if (!surume) return;
-  if (hasText) {
-    surume.classList.remove('leaving', 'visible');
-    void surume.offsetWidth;
-    surume.classList.add('enter');
-  } else {
-    surume.classList.remove('enter', 'visible');
-    void surume.offsetWidth;
-    surume.classList.add('leaving');
-  }
-}
-if (surume) {
-  surume.addEventListener('animationend', (e) => {
-    if (e.animationName === 'peekIn') {
-      surume.classList.remove('enter');
-      surume.classList.add('visible');
-    } else if (e.animationName === 'peekOut') {
-      surume.classList.remove('leaving');
-    }
-  });
-}
-
 // ================= undo (元に戻す) =================
 function pushUndo(val) {
   clearTimeout(typingTimer);
@@ -158,8 +131,6 @@ focusToggle.addEventListener('click', () => setFocusMode(!state.focusMode));
 // 省略したときは入力中の最新の行が見えるよう一番下までスクロールする
 function renderInputPage(keepWordSheet, scrollAnchor) {
   if (!keepWordSheet) closeWordSheet();
-  const trimmed = input.value ? input.value.trim() : '';
-  updateSurume(trimmed !== '');
   updateSaveBtnDirtyState();
   renderSentence(scrollAnchor);
 }

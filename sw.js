@@ -22,7 +22,6 @@ const PRECACHE_URLS = [
   'js/all-kanji-page.js',
   'js/app.js',
   'images/apple-touch-icon.png',
-  'images/surume.png',
 ];
 const NETWORK_TIMEOUT_MS = 3000;
 
